@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humber Webring</title>
+<meta name="description" content="A webring for Humber Polytechnic students and alumni who build and design things on the web.">
+<meta property="og:title" content="Humber Webring">
+<meta property="og:description" content="A webring for Humber Polytechnic students and alumni who build and design things on the web.">
+<meta property="og:image" content="https://gurkiratz.github.io/humber-webring/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<style>
+body { max-width: 720px; margin: 2em auto; padding: 0 1em; background: #fff; color: #000; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; }
+textarea { width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+
+<p><img src="hero.svg" width="96" height="96" alt="A hawk's head inside a ring"></p>
+<h1>Humber Webring</h1>
+<p>A webring for Humber Polytechnic students and alumni who build and design things on the web.
+A webring is a circle of personal sites that link to each other: follow the arrows on any member's site to visit the next one.</p>
+<p><a href="random.html">Visit a random site</a> | <a href="#join">Join the ring</a> | <a href="https://github.com/gurkiratz/humber-webring">GitHub</a></p>
+
+<hr>
+
+<h2>Members</h2>
+<p>
+<label>Search: <input type="search" id="q"></label>
+<label>Program: <select id="program"><option value="">All programs</option></select></label>
+</p>
+<table>
+<thead><tr><th>Name</th><th>Site</th><th>Program</th><th>Year</th></tr></thead>
+<tbody id="members"><tr><td colspan="4">Loading...</td></tr></tbody>
+</table>
+<p id="count"></p>
+<noscript><p>The member list needs JavaScript. You can also read <a href="members.json">members.json</a>.</p></noscript>
+
+<hr>
+
+<h2 id="join">Join the ring</h2>
+<p>Open to current students and alumni of any Humber program, as long as your site shows tech or design work.</p>
+<ol>
+<li>Add the widget to your site (the footer is the usual place). Use the generator below.</li>
+<li>Fork the <a href="https://github.com/gurkiratz/humber-webring">repository</a> and add yourself to the bottom of <code>members.json</code>.</li>
+<li>Open a pull request. Your site or a linked profile should mention that you studied at Humber.</li>
+</ol>
+
+<h3>Widget generator</h3>
+<p>
+<label>Your site: <input type="text" id="gen-site" placeholder="yoursite.com" size="24"></label>
+<label>Colour: <select id="gen-theme"><option>black</option><option>white</option><option>navy</option></select></label>
+<label>Format: <select id="gen-format"><option value="html">HTML</option><option value="jsx">JSX</option><option value="script">Script tag</option></select></label>
+</p>
+<p><textarea id="gen-out" rows="8" readonly></textarea></p>
+<p><button type="button" id="gen-copy">Copy</button></p>
+<p>Icons: <a href="icon.black.svg">black</a>, <a href="icon.white.svg">white</a>, <a href="icon.navy.svg">navy</a>,
+<a href="icon.custom.jsx">React component</a>, <a href="button-88x31.png">88x31 button</a>
+<img src="button-88x31.png" width="88" height="31" alt="Humber Webring 88x31 button" align="absmiddle"></p>
+
+<hr>
+
+<p><small>Unofficial and student-run. Not affiliated with or endorsed by Humber Polytechnic.<br>
+Other webrings: <a href="https://cs.uwatering.com/">UW CS</a>, <a href="https://se-webring.xyz/">UW SE</a>, <a href="https://webring.xxiivv.com/">XXIIVV</a>.</small></p>
+
+<script src="ring.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

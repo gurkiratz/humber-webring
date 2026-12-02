@@ -1,0 +1,27 @@
+name: Validate members
+
+on:
+  pull_request:
+    paths: [members.json]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # The pull request's files.
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+      # The checking scripts and the current member list come from the main branch,
+      # so a pull request cannot change the rules it is checked against.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node base/scripts/validate.mjs --file pr/members.json --base base/members.json
